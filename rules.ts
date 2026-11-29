@@ -254,7 +254,7 @@ const inTmp = (p: string) => TMP_DIRS.some((d) => within(p, d, true));
 const isLocal = (p: string | undefined, scope: Scope) =>
   !!p && ((!!scope.root && within(p, scope.root)) || inTmp(p) || scope.allowed.some((d) => within(p, d)));
 // /, a top-level directory, $HOME or a parent of it.
-export const isRootLike = (p: string) => p === "/" || path.dirname(p) === "/" || within(HOME, p);
+export const isRootLike = (p: string) => p === "/" || p === "/nix/store" || path.dirname(p) === "/" || within(HOME, p);
 const BARE_GLOB = /^(\*|\.\*|\.\[!\.\]\*|\{.*\})$/;
 
 // The folder a session permission for `p` would cover: the git checkout or worktree it is in,
